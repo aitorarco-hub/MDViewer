@@ -55,6 +55,7 @@ hr{border:0;border-top:2px solid #d8dee4;margin:1.8em 0}img{max-width:100%}.noim
         public MainForm(string path)
         {
             Text = "MDViewer";
+            using (Stream ico = Assembly.GetExecutingAssembly().GetManifestResourceStream("MDViewer.ico")) Icon = new Icon(ico);
             using (Graphics g = CreateGraphics()) baseZoom = zoom = (int)(g.DpiX * 100 / 96);
             Rectangle area = Screen.FromPoint(Cursor.Position).WorkingArea;
             Size = new Size(Math.Min(area.Width, 1000 * baseZoom / 100), Math.Min(area.Height, 800 * baseZoom / 100));
